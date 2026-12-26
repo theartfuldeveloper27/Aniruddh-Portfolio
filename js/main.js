@@ -1,0 +1,282 @@
+/* Aniruddh Saxena portfolio — interactions */
+(function () {
+  'use strict';
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+
+  $('#year').textContent = new Date().getFullYear();
+
+  /* ---------- loader ---------- */
+  var loader = $('#loader');
+  function hideLoader() { if (loader) loader.classList.add('done'); }
+  window.addEventListener('load', function () { setTimeout(hideLoader, calm ? 0 : 450); });
+  setTimeout(hideLoader, 2600); /* never trap the visitor */
+
+  /* ---------- nav ---------- */
+  var nav = $('#siteNav'), menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
+  window.addEventListener('scroll', function () {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  function setMenu(open) {
+    navLinks.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) { var f = navLinks.querySelector('a'); if (f) setTimeout(function () { f.focus(); }, 80); }
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!navLinks.classList.contains('open')); });
+  navLinks.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+  });
+
+  /* active section */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) $$('#navLinks a').forEach(function (a) {
+        a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id);
+      });
+    });
+  }, { rootMargin: '-42% 0px -52% 0px' });
+  $$('main section[id]').forEach(function (s) { io.observe(s); });
+
+  /* ---------- role rotator ---------- */
+  var roles = ['Software & Web Developer', 'Python Automation Engineer', 'Cybersecurity Enthusiast', 'AI Explorer'];
+  var roleEl = $('#roleRotator'), ri = 0;
+  if (!calm && roleEl) setInterval(function () {
+    ri = (ri + 1) % roles.length;
+    roleEl.style.opacity = '0';
+    setTimeout(function () { roleEl.textContent = roles[ri]; roleEl.style.opacity = '1'; }, 260);
+  }, 2600);
+  if (roleEl) roleEl.style.transition = 'opacity .26s ease';
+
+  /* ---------- projects ---------- */
+  var grid = $('#projectGrid'), dialog = $('#caseDialog'), caseBody = $('#caseBody');
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+  (window.PROJECTS || []).forEach(function (p, i) {
+    var card = document.createElement('article');
+    card.className = 'project' + (p.featured ? ' featured' : '');
+    card.setAttribute('data-reveal', '');
+    var live = p.url
+      ? '<a class="btn btn-red btn-small magnetic" href="' + p.url + '" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>'
+      : '<span class="unavailable">' + (p.statusClass === 'off' ? 'Live link unavailable' : 'No public link') + '</span>';
+    card.innerHTML =
+      '<button class="art" type="button" aria-label="Open ' + esc(p.name) + ' case study">' +
+        window.PROJECT_ART[p.id] +
+        '<span class="art-num">0' + (i + 1) + '</span><span class="art-tag">Illustrative artwork</span></button>' +
+      '<div class="project-body">' +
+        '<div class="project-top"><span>' + esc(p.kind) + '</span>' +
+        '<span class="status ' + p.statusClass + '"><i></i>' + esc(p.status) + '</span></div>' +
+        '<h3>' + esc(p.name) + '</h3><p>' + esc(p.summary) + '</p>' +
+        '<ul class="tags">' + p.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '<div class="project-actions"><button class="btn btn-line btn-small case-btn" type="button">Case study</button>' + live + '</div>' +
+      '</div>';
+    function open() {
+      caseBody.innerHTML =
+        '<p class="kicker">' + esc(p.kind) + ' — ' + esc(p.status) + '</p>' +
+        '<h3 id="caseTitle">' + esc(p.name) + '</h3>' +
+        '<div class="case-art">' + window.PROJECT_ART[p.id] + '</div>' +
+        '<p style="font-size:.82rem;color:#a9a9b2">Original illustrative artwork — not a screenshot.</p>' +
+        '<h4>Overview</h4><p>' + esc(p.summary) + '</p>' +
+        '<h4>Purpose</h4><p>' + esc(p.purpose) + '</p>' +
+        '<h4>My contribution</h4><p>' + esc(p.role) + '</p>' +
+        '<h4>Features &amp; scope</h4><ul>' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+        '<h4>Technologies</h4><p>' + p.tags.map(esc).join(' · ') + '</p>' +
+        (p.note ? '<h4>Accuracy note</h4><p>' + esc(p.note) + '</p>' : '') +
+        (p.urlNote ? '<h4>Link status</h4><p>' + esc(p.urlNote) + '</p>' : '') +
+        '<div class="project-actions">' + live + '</div>';
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      $('#caseClose').focus();
+    }
+    card.querySelector('.art').addEventListener('click', open);
+    card.querySelector('.case-btn').addEventListener('click', open);
+    grid.appendChild(card);
+  });
+  $('#caseClose').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+
+  /* pointer glow on art */
+  if (fine && !calm) $$('.art').forEach(function (art) {
+    art.addEventListener('pointermove', function (e) {
+      var r = art.getBoundingClientRect();
+      art.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      art.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+
+  /* ---------- skills constellation ---------- */
+  var SKILLS = [
+    { group: 'Frontend', items: [
+      ['HTML5', 18, 22, 'Semantic, accessible markup — the structure behind the websites in this portfolio, from the school portal to project landing pages.'],
+      ['CSS3', 34, 12, 'Responsive layouts, custom properties and hand-built animation — including the visual layer of this page.'],
+      ['Responsive UI/UX', 12, 42, 'Interfaces designed intentionally for phone, tablet and desktop — never a squeezed-down desktop layout.']] },
+    { group: 'Automation', items: [
+      ['Python', 52, 30, 'My main scripting language: desktop automation and the voice assistant project are built with it.'],
+      ['Scripting & Automation', 66, 16, 'Turning repetitive OS-level and workflow tasks into scripts that run themselves.'],
+      ['Speech-to-Text', 72, 38, 'Speech recognition integrated into the desktop voice assistant project — voice in, action out.']] },
+    { group: 'Security', items: [
+      ['Burp Suite', 30, 68, 'Used in hands-on web vulnerability testing labs during my Craw Centre training.'],
+      ['Network Protocols', 48, 58, 'How data moves across networks — part of my ongoing security training.'],
+      ['Linux', 62, 72, 'Used for security tooling and scripting practice in training and personal projects.']] },
+    { group: 'Cloud & Data', items: [
+      ['Microsoft Azure', 84, 60, 'Cloud fundamentals I am learning — how services are hosted and managed beyond a local machine.'],
+      ['MS SQL Server', 82, 84, 'Relational database practice: table design and SQL querying.']] },
+    { group: 'Tools', items: [
+      ['Git & GitHub', 22, 86, 'Version control for my projects and this portfolio.'],
+      ['Visual Studio Code', 44, 88, 'My everyday code editor for web and Python work.']] }
+  ];
+  var nodesWrap = $('#constNodes'), svg = $('#constSvg');
+  var centers = { Frontend: [22, 26], Automation: [63, 27], Security: [47, 66], 'Cloud & Data': [83, 72], Tools: [33, 87] };
+  var lines = '';
+  SKILLS.forEach(function (g) {
+    var c = centers[g.group];
+    g.items.forEach(function (it) {
+      lines += '<line x1="' + c[0] * 6.4 + '" y1="' + c[1] * 5.2 + '" x2="' + it[1] * 6.4 + '" y2="' + it[2] * 5.2 + '" stroke="#750014" stroke-width="1.4"/>';
+    });
+    lines += '<circle cx="' + c[0] * 6.4 + '" cy="' + c[1] * 5.2 + '" r="5" fill="#e50925"/>' +
+      '<text x="' + c[0] * 6.4 + '" y="' + (c[1] * 5.2 + 24) + '" text-anchor="middle" fill="#f6f6f7" font-family="Syne,sans-serif" font-weight="700" font-size="14">' + g.group + '</text>';
+  });
+  svg.innerHTML = lines;
+
+  SKILLS.forEach(function (g) {
+    g.items.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'node';
+      b.style.left = it[1] + '%'; b.style.top = it[2] + '%';
+      b.innerHTML = '<i></i><span>' + it[0] + '</span>';
+      b.setAttribute('aria-label', it[0] + ' — ' + g.group);
+      function select() {
+        $$('.node').forEach(function (n) { n.classList.remove('active'); });
+        b.classList.add('active');
+        $('#skillGroup').textContent = g.group;
+        $('#skillName').textContent = it[0];
+        $('#skillDesc').textContent = it[3];
+      }
+      b.addEventListener('click', select);
+      b.addEventListener('mouseenter', select);
+      b.addEventListener('focus', select);
+      nodesWrap.appendChild(b);
+    });
+  });
+  $('#skillGroups').innerHTML = SKILLS.map(function (g) {
+    return '<div><span>' + g.group + '</span><span>' + g.items.map(function (i) { return i[0]; }).join(' · ') + '</span></div>';
+  }).join('');
+
+  /* ---------- contact form (sends to Muse Mail; honest feedback) ---------- */
+  var form = $('#contactForm'), status = $('#formStatus'), sendBtn = $('#sendBtn');
+  function validateField(input, errId, test, msg) {
+    var ok = test(input.value.trim());
+    input.closest('.field').classList.toggle('invalid', !ok);
+    $(errId).textContent = ok ? '' : msg;
+    return ok;
+  }
+  function validate() {
+    var a = validateField($('#fName'), '#eName', function (v) { return v.length >= 2; }, 'Please enter your name.');
+    var b = validateField($('#fEmail'), '#eEmail', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }, 'Please enter a valid email address.');
+    var c = validateField($('#fMsg'), '#eMsg', function (v) { return v.length >= 10; }, 'Please write at least 10 characters.');
+    return a && b && c;
+  }
+  ['fName', 'fEmail', 'fMsg'].forEach(function (id) {
+    $('#' + id).addEventListener('blur', validate);
+    $('#' + id).addEventListener('input', function () { this.closest('.field').classList.remove('invalid'); });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.className = ''; status.textContent = '';
+    if (!validate()) { status.className = 'bad'; status.textContent = 'Please fix the highlighted fields and try again.'; return; }
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
+    var name = $('#fName').value.trim(), email = $('#fEmail').value.trim(), message = $('#fMsg').value.trim();
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    fetch('https://formsubmit.co/ajax/83467f6810b53fa9602d692661861845', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        message: message,
+        _replyto: email,
+        _subject: 'New portfolio message for Aniruddh Saxena',
+        _template: 'table',
+        _captcha: 'false',
+        _honey: form.querySelector('[name="_honey"]').value
+      }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (!r.ok) throw new Error('bad status');
+      return r.json().catch(function () { return {}; });
+    }).then(function (data) {
+      if (data && data.success === 'false') throw new Error('not accepted');
+      status.className = 'ok';
+      status.textContent = 'Thank you — your message has been sent. I’ll reply to your email when I can.';
+      form.reset();
+    }).catch(function () {
+      status.className = 'bad';
+      status.innerHTML = 'Message could not be sent from here. Please email me directly at ' +
+        '<a href="mailto:aniruddhcoder27@gmail.com" style="color:#fff;font-weight:700">aniruddhcoder27@gmail.com</a>.';
+    }).finally(function () {
+      if (timer) clearTimeout(timer);
+      sendBtn.disabled = false; sendBtn.textContent = 'Send message';
+    });
+  });
+
+  /* ---------- cursor + magnetic ---------- */
+  if (fine && !calm) {
+    var cursor = $('#cursor'), cx = -100, cy = -100, tx = -100, ty = -100;
+    document.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; });
+    (function loop() {
+      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+      cursor.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+      requestAnimationFrame(loop);
+    })();
+    $$('a, button, .node').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { cursor.classList.add('grow'); });
+      el.addEventListener('mouseleave', function () { cursor.classList.remove('grow'); });
+    });
+    $$('.magnetic').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.transform = 'translate(' + ((e.clientX - r.left) / r.width - 0.5) * 12 + 'px,' +
+          ((e.clientY - r.top) / r.height - 0.5) * 9 + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+
+  /* ---------- GSAP motion ---------- */
+  if (!calm && window.gsap) {
+    var gsap = window.gsap;
+    if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
+
+    $$('[data-split]').forEach(function (line) {
+      var text = line.textContent; line.textContent = '';
+      text.split('').forEach(function (ch) {
+        var s = document.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true');
+        line.appendChild(s);
+      });
+    });
+    gsap.from('h1 .line span', { yPercent: 115, rotateX: -70, opacity: 0, stagger: 0.045, duration: 1.05, delay: 0.55, ease: 'power4.out' });
+    gsap.from('.reveal-hero', { y: 34, opacity: 0, stagger: 0.13, duration: 0.9, delay: 1.05, ease: 'power3.out' });
+    gsap.from('.nav', { y: -70, opacity: 0, duration: 0.9, delay: 0.8, ease: 'power3.out', clearProps: 'transform,opacity' });
+
+    if (window.ScrollTrigger) {
+      $$('[data-reveal]').forEach(function (el) {
+        gsap.from(el, {
+          y: 56, opacity: 0, duration: 0.95, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%' }
+        });
+      });
+      gsap.to('#gl', {
+        yPercent: 22, opacity: 0.15, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+      gsap.from('.timeline::before', { scaleY: 0 });
+      gsap.fromTo('.timeline', { '--tl': 0 }, { '--tl': 1, ease: 'none',
+        scrollTrigger: { trigger: '.timeline', start: 'top 80%', end: 'bottom 55%', scrub: 0.6 } });
+    }
+  }
+})();

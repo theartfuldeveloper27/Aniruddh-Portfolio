@@ -103,10 +103,11 @@ Notes:
   the Android app was not installed or independently verified, and its
   AI insights are listed there as coming soon.
 - Live-link status was checked in December 2026: VELTRONCEL, FinSab,
-  NOX Developers and ATSBV were reachable; the InAmigos Foundation site
-  (`inamigosaware1.netlify.app`) returned 404, so it is clearly marked
-  “live link currently unavailable” rather than linked. Re-check and update
-  `js/projects.js` if it comes back.
+  NOX Developers and ATSBV were reachable.
+- The Artful Developers is Aniruddh's own development studio (he is its
+  founder); it is highlighted in the hero and a dedicated Studio section,
+  and the featured projects are presented as built under it. No clients,
+  revenue, team size or founding year are claimed.
 - Project artwork is original illustration, labelled as such — never
   presented as screenshots.
 - The resume is a downloadable one-page PDF

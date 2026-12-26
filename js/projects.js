@@ -47,23 +47,7 @@
       '<path d="M216 128a44 44 0 0 0 88 0M260 176v30M228 212h64" ' + R + '/>' +
       '<g fill="#e50925"><rect x="96" y="126" width="7" height="30" rx="3"/><rect x="116" y="110" width="7" height="62" rx="3"/><rect x="136" y="122" width="7" height="38" rx="3" fill="#d7d7dc"/></g>' +
       '<g fill="#e50925"><rect x="378" y="122" width="7" height="38" rx="3" fill="#d7d7dc"/><rect x="398" y="110" width="7" height="62" rx="3"/><rect x="418" y="126" width="7" height="30" rx="3"/></g>' +
-      '<text x="260" y="282" text-anchor="middle" ' + M + '>SPEECH-TO-TEXT · OS AUTOMATION</text></svg>',
-    inamigos:
-      '<svg viewBox="0 0 520 300" role="img" aria-label="Illustration of six connected initiatives">' +
-      '<circle cx="260" cy="146" r="34" fill="#750014" stroke="#e50925" stroke-width="2.5"/>' +
-      '<text x="260" y="154" text-anchor="middle" ' + T + ' font-size="17">6</text>' +
-      (function () {
-        var names = ['BACHPANSHAALA', 'UDAAN', 'PRAKRITI', 'JEEV', 'SEVA', 'VIKAS'], out = '';
-        for (var i = 0; i < 6; i++) {
-          var a = i / 6 * Math.PI * 2 - Math.PI / 2;
-          var x = 260 + Math.cos(a) * 138, y = 146 + Math.sin(a) * 96;
-          out += '<line x1="260" y1="146" x2="' + x + '" y2="' + y + '" stroke="#750014" stroke-width="2"/>' +
-            '<circle cx="' + x + '" cy="' + y + '" r="21" fill="#101012" stroke="#d7d7dc" stroke-width="2"/>' +
-            '<circle cx="' + x + '" cy="' + y + '" r="6" fill="#e50925"/>' +
-            '<text x="' + x + '" y="' + (y + 40) + '" text-anchor="middle" fill="#a9a9b2" font-family="JetBrains Mono,monospace" font-size="10.5" letter-spacing="1.5">' + names[i] + '</text>';
-        }
-        return out;
-      })() + '</svg>'
+      '<text x="260" y="282" text-anchor="middle" ' + M + '>SPEECH-TO-TEXT · OS AUTOMATION</text></svg>'
   };
 
   window.PROJECTS = [
@@ -116,17 +100,6 @@
       role: 'Designed and built it as a personal learning project.',
       features: ['Voice input through speech-to-text libraries', 'Runs desktop/OS commands from spoken input', 'Built to automate repetitive daily workflows'],
       note: 'Personal project — no public download or repository link is available, so none is shown.'
-    },
-    {
-      id: 'inamigos', name: 'InAmigos Foundation Website', kind: 'Voluntary internship · awareness website',
-      status: 'Live link currently unavailable', statusClass: 'off', url: '',
-      urlNote: 'The deployed link (inamigosaware1.netlify.app) returned 404 when last checked in December 2026, so it is not linked here.',
-      tags: ['Web Platform', 'Netlify', 'Voluntary Internship'],
-      summary: 'Built during a voluntary, unpaid web development internship (about 1.5 weeks): an awareness website presenting the foundation’s six initiatives — Project Bachpanshala, Udaan, Prakriti, Jeev, Seva and Vikas.',
-      purpose: 'Support volunteer outreach and public awareness of the foundation’s initiatives.',
-      role: 'As a voluntary intern, designed, developed and deployed the website.',
-      features: ['Six initiative sections in one website', 'Responsive multi-section layouts', 'Custom vector illustrations and structured navigation'],
-      note: 'Voluntary internship work — not full-time employment. Impact figures, if any appeared on the site, are the foundation’s content and are not claimed here.'
     }
   ];
   window.PROJECT_ART = ART;

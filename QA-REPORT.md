@@ -173,3 +173,37 @@ counters reach 6/4/54/3, menu is solid rgb(5,5,5) full-screen and
 closes on link tap, zero console errors; with JS disabled and with
 prefers-reduced-motion, no content stays invisible. Screenshots in
 `../test/upgrade/`.
+
+## G. Addendum — The Artful Developers, InAmigos removed, smoothness (2026-12-26)
+
+Ani's feedback: his company The Artful Developers was missing and must be
+the main highlighted thing; remove InAmigos completely; remove the
+footer "Built with..." credit; animations even smoother.
+
+Changes: hero founder badge ("Founder — The Artful Developers", links to
+the new section, also first role in the rotator and lead marquee item);
+new "01 — The Studio" section right after the hero with animated AD logo
+mark (counter-rotating rings, floating mark), big gradient typography,
+honest copy and three service cards (Web Experiences / Python Automation
+/ Cybersecurity & AI — no invented clients, revenue, team or dates);
+Studio added to nav, footer, About identity card, Journey timeline
+("Founder — The Artful Developers", no invented dates), meta/OG/JSON-LD
+and the regenerated one-page resume PDF. InAmigos removed everywhere:
+project card + artwork, timeline entry, resume copy and PDF; stats now
+5 featured projects / 4 live. Footer credit line removed; copyright now
+"© Aniruddh Saxena · The Artful Developers. All rights reserved."
+Smoothness pass: transform/opacity-only motion, longer expo/soft
+cubic-bezier easings, rAF-throttled scroll (progress + nav combined)
+and pointer handlers (art glow, magnetic buttons, card tilt), gentler
+tilt/magnetic angles, GSAP scrub smoothing, slower marquee, ambient
+hero/studio glow drift; reduced-motion and no-JS paths preserved.
+Contact form endpoint unchanged.
+
+Verified in headless Chromium at 390px (iPhone UA) and 1440px: no
+horizontal overflow, all 49 reveal elements trigger and end visible,
+counters reach 5/4/54/3, 5 project cards, no "InAmigos" text on page,
+footer has no built-with credit, menu solid full-screen with 8 links
+(last link captured at opacity 0.999 mid-fade — timing artifact),
+zero console errors; JS-disabled and reduced-motion leave nothing
+invisible. Resume PDF re-verified: 1 page A4, no InAmigos, no DOB.
+Screenshots in `../test/artful/`.

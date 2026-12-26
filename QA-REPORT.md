@@ -147,3 +147,29 @@ and confirmed; two labelled test submissions were then delivered to the
 Muse Mail inbox with name, email and message intact. A final test from
 the deployed public URL is still recommended after deployment, since the
 tests above used a localhost origin.
+
+## F. Addendum — animation upgrade, menu fix, resume PDF, The Goal (2026-12-26)
+
+Ani's live feedback from aniruddhcoder.vercel.app: animations not felt on
+phone, mobile menu overlay overlapping content, resume should not be
+dumped on the page (download button instead — reverses the earlier rule),
+and the site should reflect his goal of joining Meta as a full-stack
+developer, honestly framed as aspiration.
+
+Changes: motion throughout (split-letter hero with glow wave, readable
+role rotator, marquee, animated grid/glow background, scroll progress
+bar, six varied IO reveal effects, counters, card tilt/shine, chip and
+skill-node cascades, timeline/roadmap line drawing, button shine,
+form focus sweeps, 3D avatar scroll/tap reactions); mobile menu is now
+a solid full-screen overlay with staggered links; resume section is
+short copy + "You can download my resume from here" button linking to a
+new styled one-page PDF (`assets/Aniruddh-Saxena-Resume.pdf`, no DOB);
+new "The Goal" roadmap section (Now / Learning next / The dream).
+Contact form endpoint unchanged.
+
+Verified in headless Chromium at 390px (iPhone UA) and 1440px: no
+horizontal overflow, all 40 reveal elements trigger and end visible,
+counters reach 6/4/54/3, menu is solid rgb(5,5,5) full-screen and
+closes on link tap, zero console errors; with JS disabled and with
+prefers-reduced-motion, no content stays invisible. Screenshots in
+`../test/upgrade/`.

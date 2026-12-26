@@ -155,6 +155,12 @@
       mx = e.clientX / window.innerWidth - 0.5;
       my = e.clientY / window.innerHeight - 0.5;
     }, { passive: true });
+    var burst = 0;
+    window.addEventListener('pointerdown', function (e) {
+      mx = e.clientX / window.innerWidth - 0.5;
+      my = e.clientY / window.innerHeight - 0.5;
+      burst = 1; /* tap/click energy pulse through rings + core */
+    }, { passive: true });
 
     function layout() {
       var w = canvas.clientWidth || window.innerWidth;
@@ -193,19 +199,20 @@
       camera.lookAt(avatar.position.x * 0.55, 0.1, 0);
 
       avatar.position.y = (window.innerWidth < 760 ? 2.35 : 0.15) + Math.sin(t * 0.9) * 0.13;
-      avatar.rotation.y = smx * 0.55 + Math.sin(t * 0.35) * 0.08;
+      burst *= 0.965;
+      avatar.rotation.y = smx * 0.55 + Math.sin(t * 0.35) * 0.08 + scrollP * 1.1 + burst * 0.35;
       avatar.rotation.x = smy * 0.18;
       head.rotation.y += ((smx * 1.15) - head.rotation.y) * 0.06;
       head.rotation.x += ((smy * 0.55) - head.rotation.x) * 0.06;
       arms[0].rotation.x = Math.sin(t * 0.9) * 0.07;
       arms[1].rotation.x = Math.sin(t * 0.9 + Math.PI) * 0.07;
       core.rotation.y = t * 1.6; core.rotation.x = t * 0.7;
-      var pulse = 1 + Math.sin(t * 2.6) * 0.14;
+      var pulse = 1 + Math.sin(t * 2.6) * 0.14 + burst * 0.55;
       core.scale.setScalar(pulse);
       coreRing.rotation.z = t * 0.9;
       neckRing.rotation.z = -t * 0.7;
       eyeL.scale.y = eyeR.scale.y = (Math.sin(t * 0.7) > 0.985) ? 0.15 : 1; /* occasional blink */
-      rings[0].rotation.z = t * 0.28;
+      rings[0].rotation.z = t * (0.28 + burst * 1.6);
       rings[1].rotation.z = -t * 0.18;
       rings[2].rotation.z = t * 0.11;
       shards.forEach(function (s, idx) {
@@ -217,6 +224,7 @@
       embers.rotation.y = -t * 0.03;
       embers.position.y = Math.sin(t * 0.4) * 0.3;
       fill.position.set(smx * 12, -smy * 8 + 1, 5);
+      fill.intensity = 1.6 + burst * 2.2 + scrollP * 0.8;
       render(t);
     });
   } catch (err) {

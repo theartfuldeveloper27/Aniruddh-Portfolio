@@ -109,8 +109,12 @@ Notes:
   `js/projects.js` if it comes back.
 - Project artwork is original illustration, labelled as such — never
   presented as screenshots.
-- The resume is presented in full on the page with no download button and
-  no date of birth.
+- The resume is a downloadable one-page PDF
+  (`assets/Aniruddh-Saxena-Resume.pdf`); the page shows short copy plus a
+  download button instead of the full text. No date of birth anywhere.
+- "The Goal" section frames the full-stack/Meta ambition honestly:
+  frontend + Python automation are current skills; backend/APIs and
+  databases are labelled "learning next", not claimed expertise.
 
 ## Editing content
 

@@ -66,25 +66,14 @@
 
   window.PROJECTS = [
     {
-      id: 'fable', name: 'Fable 5.2 — Free Community Edition', kind: 'Open-source project · free local AI chat', featured: true,
-      status: 'Free on GitHub', statusClass: '', url: 'https://github.com/theartfuldeveloper27/claude5-2free',
-      urlLabel: 'GitHub / Download free ↗',
-      tags: ['Open Source', 'Local AI', 'Ollama', 'Offline'],
-      summary: 'A free, open-source AI chat that runs locally on your own computer via Ollama — no account and no cloud needed once set up. It comes with a Hindi + English guide, 8 chat modes and a Deep Think mode. An unofficial community project, not affiliated with Anthropic.',
-      purpose: 'Make a capable AI chat free for everyone — private and offline on the user’s own machine, with a guide in Hindi and English so anyone can set it up.',
-      role: 'Designed, built and published it as a free open-source project under The Artful Developers.',
-      features: ['Runs locally via Ollama — chats stay on your computer and work offline after setup', '8 chat modes, including a Deep Think mode for harder questions', 'Step-by-step setup guide in Hindi and English', 'Free and open source on GitHub — download and run it yourself'],
-      note: 'Fable 5.2 is an unofficial community project and is not affiliated with Anthropic or its Claude models. The AI model itself is downloaded separately through Ollama; it is not bundled in the download.'
-    },
-    {
-      id: 'veltroncel', name: 'VELTRONCEL', kind: 'Personal project · pre-owned smartphone business site', featured: true,
-      status: 'Live · ongoing', statusClass: '', url: 'https://veltroncel.netlify.app',
-      tags: ['Web Platform', 'Responsive UI', 'Netlify'],
-      summary: 'An ongoing personal project: a website for a pre-owned smartphone business, built with a modular, responsive frontend and hosted on Netlify.',
-      purpose: 'Present a pre-owned smartphone business online with a clean, premium-looking storefront page.',
-      role: 'Designing and developing the site myself as an ongoing personal project.',
-      features: ['Responsive multi-section business website', 'Modular frontend structure', 'Hosted and deployed on Netlify'],
-      note: 'Business details shown on the live site (such as phone sourcing or delivery) are the site’s own content and were not independently verified for this portfolio.'
+      id: 'nox', name: 'NOX DEVELOPERS', kind: 'Personal project · developer services site',
+      status: 'Live', statusClass: '', url: 'https://noxdevelopers.vercel.app',
+      tags: ['HTML5', 'CSS3', 'Git'],
+      summary: 'A personal developer-platform website presenting web development services, built with responsive HTML5/CSS3 frontend pages.',
+      purpose: 'Present development services and project enquiry options in one place.',
+      role: 'Built the frontend pages and structure, managed with Git/GitHub.',
+      features: ['Responsive service and pricing pages (as shown on the live site)', 'Multi-section routing in hand-written HTML5/CSS3', 'Contact options including WhatsApp (as shown on the live site)'],
+      note: 'No client work, users or revenue are claimed for this project.'
     },
     {
       id: 'finsab', name: 'FinSab', kind: 'Personal project · money-tracking app', featured: true,
@@ -97,14 +86,14 @@
       note: 'Feature descriptions above are taken from the FinSab project website and resume. The Android app itself was not installed or independently tested for this portfolio, so these are presented as described features, not verified production functionality.'
     },
     {
-      id: 'nox', name: 'NOX DEVELOPERS', kind: 'Personal project · developer services site',
-      status: 'Live', statusClass: '', url: 'https://noxdevelopers.vercel.app',
-      tags: ['HTML5', 'CSS3', 'Git'],
-      summary: 'A personal developer-platform website presenting web development services, built with responsive HTML5/CSS3 frontend pages.',
-      purpose: 'Present development services and project enquiry options in one place.',
-      role: 'Built the frontend pages and structure, managed with Git/GitHub.',
-      features: ['Responsive service and pricing pages (as shown on the live site)', 'Multi-section routing in hand-written HTML5/CSS3', 'Contact options including WhatsApp (as shown on the live site)'],
-      note: 'No client work, users or revenue are claimed for this project.'
+      id: 'veltroncel', name: 'VELTRONCEL', kind: 'Personal project · pre-owned smartphone business site', featured: true,
+      status: 'Live · ongoing', statusClass: '', url: 'https://veltroncel.netlify.app',
+      tags: ['Web Platform', 'Responsive UI', 'Netlify'],
+      summary: 'An ongoing personal project: a website for a pre-owned smartphone business, built with a modular, responsive frontend and hosted on Netlify.',
+      purpose: 'Present a pre-owned smartphone business online with a clean, premium-looking storefront page.',
+      role: 'Designing and developing the site myself as an ongoing personal project.',
+      features: ['Responsive multi-section business website', 'Modular frontend structure', 'Hosted and deployed on Netlify'],
+      note: 'Business details shown on the live site (such as phone sourcing or delivery) are the site’s own content and were not independently verified for this portfolio.'
     },
     {
       id: 'atsbv', name: 'ATSBV', kind: 'School portal website',
@@ -115,6 +104,17 @@
       role: 'Built responsive frontend interfaces and page structure, managed with Git/GitHub.',
       features: ['Notices, faculty, achievements and gallery sections (as shown on the live site)', 'Login pages linked from the site (as shown on the live site)', 'Responsive multi-section layouts'],
       note: 'The exact working arrangement with the school is not stated on the resume, so no client relationship is claimed here.'
+    },
+    {
+      id: 'fable', name: 'Fable 5.2 — Free Community Edition', kind: 'Open-source project · free local AI chat', featured: true,
+      status: 'Free on GitHub', statusClass: '', url: 'https://github.com/theartfuldeveloper27/claude5-2free',
+      urlLabel: 'GitHub / Download free ↗',
+      tags: ['Open Source', 'Local AI', 'Ollama', 'Offline'],
+      summary: 'A free, open-source AI chat that runs locally on your own computer via Ollama — no account and no cloud needed once set up. It comes with a Hindi + English guide, 8 chat modes and a Deep Think mode. An unofficial community project, not affiliated with Anthropic.',
+      purpose: 'Make a capable AI chat free for everyone — private and offline on the user’s own machine, with a guide in Hindi and English so anyone can set it up.',
+      role: 'Designed, built and published it as a free open-source project under The Artful Developers.',
+      features: ['Runs locally via Ollama — chats stay on your computer and work offline after setup', '8 chat modes, including a Deep Think mode for harder questions', 'Step-by-step setup guide in Hindi and English', 'Free and open source on GitHub — download and run it yourself'],
+      note: 'Fable 5.2 is an unofficial community project and is not affiliated with Anthropic or its Claude models. The AI model itself is downloaded separately through Ollama; it is not bundled in the download.'
     },
     {
       id: 'voice', name: 'Desktop Personal Voice Assistant', kind: 'Personal project · Python automation',

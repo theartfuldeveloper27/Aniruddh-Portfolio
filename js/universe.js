@@ -55,12 +55,12 @@ var _f=0,_fi=setInterval(function(){document.querySelectorAll('.reveal-hero,.nav
 if(window.gsap&&window.ScrollTrigger&&!reduced){
  gsap.registerPlugin(ScrollTrigger);
  gsap.utils.toArray(".section h2").forEach(function(h){
-  gsap.from(h,{y:70,opacity:0,filter:"blur(10px)",duration:1.1,ease:"power3.out",
-   scrollTrigger:{trigger:h,start:"top 86%"}});
+  gsap.from(h,{y:70,opacity:0,filter:"blur(10px)",duration:1.1,ease:"power3.out",immediateRender:false,
+   scrollTrigger:{trigger:h,start:"top 98%"}});
  });
  gsap.utils.toArray(".project-card,.svc,.road-step,.timeline li").forEach(function(el,i){
-  gsap.from(el,{y:56,opacity:0,duration:.95,ease:"power3.out",delay:(i%3)*.09,
-   scrollTrigger:{trigger:el,start:"top 92%"}});
+  gsap.from(el,{y:56,opacity:0,duration:.95,ease:"power3.out",delay:(i%3)*.09,immediateRender:false,
+   scrollTrigger:{trigger:el,start:"top 98%"}});
  });
  gsap.to("#particles",{yPercent:14,opacity:.25,ease:"none",
   scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});

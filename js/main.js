@@ -352,7 +352,7 @@
         entries.forEach(function (en) {
           if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      }, { threshold: 0.02, rootMargin: '0px 0px 14% 0px' } /* reveal early: tall mobile roadmap must not sit blank */);
       els.concat(extras).forEach(function (el) { rio.observe(el); });
       setTimeout(revealAll, 6000); /* never leave content hidden */
     }
@@ -391,5 +391,93 @@
       card.style.transform = 'perspective(1100px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-4px)';
     }));
     card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+  });
+})();
+
+/* ---------- treasure unlock: resume download/view animation ----------
+   Red robotic hacker overlay first (~2.1s, tap/Esc skips), then the real
+   download / new-tab PDF. No JS = buttons behave normally. */
+(function () {
+  var links = document.querySelectorAll('.resume-ctas a[href$=".pdf"]');
+  if (!links.length) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var busy = false;
+  function build() {
+    var o = document.createElement('div');
+    o.id = 'treasure'; o.setAttribute('role', 'status');
+    o.setAttribute('aria-label', 'You have unlocked the treasure. Opening resume.');
+    var sparks = '';
+    for (var i = 0; i < 16; i++) {
+      var a = (i / 16) * Math.PI * 2, d = 90 + (i % 4) * 34;
+      sparks += '<i class="t-spark" style="--dx:' + Math.round(Math.cos(a) * d) +
+        'px;--dy:' + Math.round(Math.sin(a) * d) + 'px;animation-delay:' + (i % 5) * 0.05 + 's"></i>';
+    }
+    o.innerHTML = '<div class="t-panel">' + sparks +
+      '<svg class="t-lock" viewBox="0 0 120 120" aria-hidden="true">' +
+      '<path class="shackle" d="M38 54V40a22 22 0 0 1 44 0v14" fill="none" stroke="#F8F2F3" stroke-width="9" stroke-linecap="round"/>' +
+      '<rect x="26" y="52" width="68" height="54" rx="14" fill="rgba(220,20,60,.30)" stroke="#ff2e55" stroke-width="3"/>' +
+      '<rect x="26" y="52" width="68" height="16" rx="8" fill="rgba(255,255,255,.20)"/>' +
+      '<circle class="core" cx="60" cy="76" r="9" fill="#ff2e55"/>' +
+      '<rect x="56.5" y="80" width="7" height="15" rx="3.5" fill="#ff2e55"/>' +
+      '<circle cx="36" cy="62" r="3" fill="#F8F2F3"/><circle cx="84" cy="62" r="3" fill="#F8F2F3"/></svg>' +
+      '<div class="t-term" aria-hidden="true"></div>' +
+      '<p class="t-title">YOU HAVE UNLOCKED<br><span class="red">THE TREASURE</span></p>' +
+      '<p class="t-skip">Tap anywhere to skip</p></div>';
+    return o;
+  }
+  links.forEach(function (link) {
+    link.addEventListener('click', function (ev) {
+      if (busy || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault(); busy = true;
+      var isView = link.target === '_blank';
+      var href = link.href;
+      var tab = null;
+      if (isView) { /* open synchronously so popup blockers allow it */
+        tab = window.open('', '_blank');
+        if (tab) { try { tab.document.write('<title>Decrypting treasure…</title>' +
+          '<body style="background:#100609;color:#ff8fa3;font-family:monospace;display:grid;place-items:center;height:100vh;margin:0">' +
+          '<p>&gt; DECRYPTING TREASURE…</p></body>'); tab.document.close(); } catch (e) {} }
+      }
+      var done = false, timers = [];
+      function finish() {
+        if (done) return; done = true;
+        timers.forEach(clearTimeout);
+        document.removeEventListener('keydown', onKey, true);
+        var o = document.getElementById('treasure');
+        if (o) { o.classList.remove('on'); setTimeout(function () { o.remove(); }, 380); }
+        if (isView) {
+          if (tab && !tab.closed) tab.location.replace(href);
+          else window.open(href, '_blank', 'noopener');
+        } else {
+          var a = document.createElement('a');
+          a.href = href; a.download = link.getAttribute('download') || 'Aniruddh-Saxena-Resume.pdf';
+          document.body.appendChild(a); a.click(); a.remove();
+        }
+        setTimeout(function () { busy = false; }, 450);
+      }
+      function onKey(e) { if (e.key === 'Escape' || e.key === 'Enter') finish(); }
+      if (calm) { setTimeout(finish, 250); return; }
+      var o = build();
+      document.body.appendChild(o);
+      requestAnimationFrame(function () { o.classList.add('on'); });
+      o.addEventListener('click', finish);
+      document.addEventListener('keydown', onKey, true);
+      var term = o.querySelector('.t-term');
+      var lines = ['> ACCESSING VAULT: ANIRUDDH-SAXENA-RESUME.PDF',
+                   '> DECRYPTING TREASURE...',
+                   '> ACCESS GRANTED ✓'];
+      var li = 0, ci = 0, text = '';
+      (function type() {
+        if (done) return;
+        if (li >= lines.length) return;
+        text += lines[li][ci++];
+        term.textContent = text + '▌';
+        if (ci >= lines[li].length) { text += '\n'; li++; ci = 0;
+          timers.push(setTimeout(type, 190)); }
+        else timers.push(setTimeout(type, 17));
+      })();
+      timers.push(setTimeout(function () { o.classList.add('open'); }, 1250));
+      timers.push(setTimeout(finish, 2250));
+    });
   });
 })();

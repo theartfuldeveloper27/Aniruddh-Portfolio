@@ -100,16 +100,62 @@
       arm.rotation.z = side * 0.14;
     });
 
-    /* ---- orbital rings + shards ---- */
-    var rings = [2.35, 2.85, 3.35].map(function (r, i) {
-      var ring = new T.Mesh(
-        new T.TorusGeometry(r, i === 1 ? 0.012 : 0.02, 8, 110),
-        new T.MeshBasicMaterial({ color: i === 1 ? 0xd7d7dc : 0x750014, transparent: true, opacity: i === 1 ? 0.5 : 0.85 })
+    /* ---- orbital rings: layered, segmented, node-detailed ---- */
+    var ringGroups = [];
+    var rings = [2.35, 2.85, 3.35, 3.8].map(function (r, i) {
+      var group = new T.Group();
+      var mainColor = i % 2 ? 0xd7d7dc : 0xe50925;
+      var main = new T.Mesh(
+        new T.TorusGeometry(r, i === 1 ? 0.011 : 0.018, 10, 220),
+        new T.MeshBasicMaterial({ color: mainColor, transparent: true, opacity: i % 2 ? 0.42 : 0.8 })
       );
-      ring.rotation.x = 1.15 + i * 0.42;
-      ring.rotation.y = i * 0.6;
-      avatar.add(ring);
-      return ring;
+      group.add(main);
+      /* inner hairline ring, slightly offset — layered detail */
+      var hair = new T.Mesh(
+        new T.TorusGeometry(r - 0.09, 0.005, 6, 200),
+        new T.MeshBasicMaterial({ color: 0xd7d7dc, transparent: true, opacity: 0.28 })
+      );
+      hair.position.z = 0.035;
+      group.add(hair);
+      /* segmented arc dashes riding the orbit */
+      var segCount = mobile ? 10 : 18;
+      for (var sg = 0; sg < segCount; sg++) {
+        if (sg % 2) continue;
+        var arc = new T.Mesh(
+          new T.TorusGeometry(r + 0.07, 0.012, 6, 24, (Math.PI * 2 / segCount) * 0.55),
+          new T.MeshBasicMaterial({ color: sg % 4 === 0 ? 0xff1e37 : 0x8f8f98, transparent: true, opacity: 0.75 })
+        );
+        arc.rotation.z = sg * (Math.PI * 2 / segCount);
+        group.add(arc);
+      }
+      /* glowing nodes + tick marks on the orbit */
+      var nodeCount = mobile ? 8 : 14;
+      var nodeGeo = sphere(0.045, 12, 10);
+      var tickGeo = new T.BoxGeometry(0.016, 0.13, 0.016);
+      for (var nd = 0; nd < nodeCount; nd++) {
+        var ang = nd * (Math.PI * 2 / nodeCount) + i * 0.35;
+        var node = new T.Mesh(nodeGeo, nd % 3 === 0 ? crimsonGlow : silver);
+        node.position.set(Math.cos(ang) * r, Math.sin(ang) * r, 0);
+        node.scale.setScalar(nd % 3 === 0 ? 1.35 : 0.8);
+        group.add(node);
+        var tick = new T.Mesh(tickGeo, crimsonDim);
+        var tang = ang + Math.PI / nodeCount;
+        tick.position.set(Math.cos(tang) * (r + 0.02), Math.sin(tang) * (r + 0.02), 0);
+        tick.rotation.z = tang - Math.PI / 2;
+        group.add(tick);
+      }
+      /* soft glow trail arc behind the lead node */
+      var trail = new T.Mesh(
+        new T.TorusGeometry(r, 0.05, 8, 60, 1.15),
+        new T.MeshBasicMaterial({ color: 0xe50925, transparent: true, opacity: 0.16, depthWrite: false })
+      );
+      group.add(trail);
+      group.rotation.x = 1.15 + i * 0.38;
+      group.rotation.y = i * 0.55;
+      group.userData = { speed: [0.46, -0.3, 0.19, -0.12][i], phase: i * 1.7 };
+      avatar.add(group);
+      ringGroups.push(group);
+      return group;
     });
     var shards = [];
     var shardCount = mobile ? 6 : 14;
@@ -132,14 +178,14 @@
     for (var j = 0; j < pCount * 3; j++) pos[j] = (Math.random() - 0.5) * 26;
     var pGeo = new T.BufferGeometry();
     pGeo.setAttribute('position', new T.BufferAttribute(pos, 3));
-    var stars = new T.Points(pGeo, new T.PointsMaterial({ color: 0xd7d7dc, size: 0.035, transparent: true, opacity: 0.75 }));
+    var stars = new T.Points(pGeo, new T.PointsMaterial({ color: 0xd7d7dc, size: 0.028, transparent: true, opacity: 0.8 }));
     scene.add(stars);
     var emberCount = mobile ? 60 : 160;
     var ePos = new Float32Array(emberCount * 3);
     for (var k = 0; k < emberCount * 3; k++) ePos[k] = (Math.random() - 0.5) * 16;
     var eGeo = new T.BufferGeometry();
     eGeo.setAttribute('position', new T.BufferAttribute(ePos, 3));
-    var embers = new T.Points(eGeo, new T.PointsMaterial({ color: 0xff1e37, size: 0.05, transparent: true, opacity: 0.8 }));
+    var embers = new T.Points(eGeo, new T.PointsMaterial({ color: 0xff1e37, size: 0.042, transparent: true, opacity: 0.85 }));
     scene.add(embers);
 
     /* ---- lights ---- */
@@ -212,9 +258,11 @@
       coreRing.rotation.z = t * 0.9;
       neckRing.rotation.z = -t * 0.7;
       eyeL.scale.y = eyeR.scale.y = (Math.sin(t * 0.7) > 0.985) ? 0.15 : 1; /* occasional blink */
-      rings[0].rotation.z = t * (0.28 + burst * 1.6);
-      rings[1].rotation.z = -t * 0.18;
-      rings[2].rotation.z = t * 0.11;
+      ringGroups.forEach(function (g, gi) {
+        g.rotation.z = t * (g.userData.speed + (gi === 0 ? burst * 1.6 : burst * 0.4)) + g.userData.phase;
+        var breathe = 1 + Math.sin(t * 0.7 + gi * 1.3) * 0.012 + burst * 0.03;
+        g.scale.setScalar(breathe);
+      });
       shards.forEach(function (s, idx) {
         s.rotation.x = t * 0.45 + idx;
         s.rotation.y = t * 0.6 + idx * 1.3;

@@ -66,6 +66,25 @@
     setTimeout(function () { roleEl.textContent = roles[ri]; roleEl.classList.remove('swap'); }, 270);
   }, 2600);
 
+  /* ---------- hero terminal typing ---------- */
+  var termEl = $('#termType');
+  if (termEl && !calm) {
+    var cmds = ['whoami', './build --web --python --ai', 'nmap --learn cybersecurity', 'git push origin main', 'status: shipping real products'];
+    var ci = 0, ch = cmds[0].length, deleting = false;
+    (function typeTick() {
+      var word = cmds[ci];
+      if (!deleting) {
+        ch++;
+        if (ch >= word.length) { ch = word.length; deleting = true; termEl.textContent = word; setTimeout(typeTick, 1900); return; }
+      } else {
+        ch--;
+        if (ch <= 0) { ch = 0; deleting = false; ci = (ci + 1) % cmds.length; }
+      }
+      termEl.textContent = cmds[ci].slice(0, ch);
+      setTimeout(typeTick, deleting ? 34 : 68);
+    })();
+  }
+
   /* ---------- projects ---------- */
   var grid = $('#projectGrid'), dialog = $('#caseDialog'), caseBody = $('#caseBody');
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }

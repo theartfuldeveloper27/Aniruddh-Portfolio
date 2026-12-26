@@ -75,7 +75,7 @@
     card.className = 'project' + (p.featured ? ' featured' : '');
     card.setAttribute('data-reveal', '');
     var live = p.url
-      ? '<a class="btn btn-red btn-small magnetic" href="' + p.url + '" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>'
+      ? '<a class="btn btn-red btn-small magnetic" href="' + p.url + '" target="_blank" rel="noopener noreferrer">' + esc(p.urlLabel || 'Visit live site ↗') + '</a>'
       : '<span class="unavailable">' + (p.statusClass === 'off' ? 'Live link unavailable' : 'No public link') + '</span>';
     card.innerHTML =
       '<button class="art" type="button" aria-label="Open ' + esc(p.name) + ' case study">' +

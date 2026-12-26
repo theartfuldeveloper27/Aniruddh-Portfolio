@@ -104,6 +104,11 @@ Notes:
   AI insights are listed there as coming soon.
 - Live-link status was checked in December 2026: VELTRONCEL, FinSab,
   NOX Developers and ATSBV were reachable.
+- Fable 5.2 — Free Community Edition is a free open-source local AI
+  chat (runs via Ollama, model downloaded separately), published on
+  GitHub. It is an unofficial community project, not affiliated with
+  Anthropic. Counters: 6 featured projects, 4 project sites live
+  online (Fable is a GitHub download, not a live site).
 - The Artful Developers is Aniruddh's own development studio (he is its
   founder); it is highlighted in the hero and a dedicated Studio section,
   and the featured projects are presented as built under it. No clients,

@@ -7,6 +7,20 @@
   var M = 'fill="#a9a9b2" font-family="JetBrains Mono,monospace" font-size="13" letter-spacing="3"';
 
   var ART = {
+    fable:
+      '<svg viewBox="0 0 520 300" role="img" aria-label="Illustration of a local AI chat window with connected nodes">' +
+      '<circle cx="260" cy="142" r="112" ' + R + ' opacity=".45"/><circle cx="260" cy="142" r="88" ' + S + ' opacity=".3" stroke-dasharray="4 7"/>' +
+      '<rect x="150" y="52" width="220" height="180" rx="14" fill="#0a0a0b" stroke="#d7d7dc" stroke-width="2.5"/>' +
+      '<path d="M150 88h220" ' + S + ' opacity=".4"/><circle cx="174" cy="70" r="6" fill="#e50925"/><circle cx="198" cy="70" r="6" fill="#d7d7dc"/><circle cx="222" cy="70" r="6" fill="#55555e"/>' +
+      '<rect x="172" y="106" width="128" height="26" rx="13" fill="#17171a" stroke="#3a3a40" stroke-width="1.5"/>' +
+      '<rect x="220" y="146" width="128" height="26" rx="13" fill="#750014" stroke="#e50925" stroke-width="1.5"/>' +
+      '<g fill="#f6f6f7"><circle cx="196" cy="119" r="3.5"/><circle cx="214" cy="119" r="3.5"/><circle cx="232" cy="119" r="3.5"/></g>' +
+      '<path d="M244 159h80" stroke="#f6f6f7" stroke-width="3" stroke-linecap="round" opacity=".85"/>' +
+      '<rect x="172" y="190" width="176" height="24" rx="12" fill="none" stroke="#d7d7dc" stroke-width="1.5" opacity=".7"/>' +
+      '<circle cx="330" cy="202" r="7" fill="#e50925"/><path d="M327 202h6M331 198l4 4-4 4" stroke="#f6f6f7" stroke-width="1.8" fill="none"/>' +
+      '<g ' + R + ' opacity=".8"><path d="M150 92L104 64M370 92l46-28M150 200l-46 26M370 200l46 26"/></g>' +
+      '<g fill="#e50925"><circle cx="100" cy="62" r="6"/><circle cx="420" cy="62" r="6"/><circle cx="100" cy="228" r="6"/><circle cx="420" cy="228" r="6"/></g>' +
+      '<text x="260" y="282" text-anchor="middle" ' + M + '>LOCAL AI · OFFLINE · OPEN SOURCE</text></svg>',
     veltroncel:
       '<svg viewBox="0 0 520 300" role="img" aria-label="Illustration of a premium smartphone">' +
       '<circle cx="260" cy="150" r="118" ' + R + ' opacity=".55"/><circle cx="260" cy="150" r="92" ' + S + ' opacity=".3" stroke-dasharray="4 7"/>' +
@@ -51,6 +65,17 @@
   };
 
   window.PROJECTS = [
+    {
+      id: 'fable', name: 'Fable 5.2 — Free Community Edition', kind: 'Open-source project · free local AI chat', featured: true,
+      status: 'Free on GitHub', statusClass: '', url: 'https://github.com/theartfuldeveloper27/claude5-2free',
+      urlLabel: 'GitHub / Download free ↗',
+      tags: ['Open Source', 'Local AI', 'Ollama', 'Offline'],
+      summary: 'A free, open-source AI chat that runs locally on your own computer via Ollama — no account and no cloud needed once set up. It comes with a Hindi + English guide, 8 chat modes and a Deep Think mode. An unofficial community project, not affiliated with Anthropic.',
+      purpose: 'Make a capable AI chat free for everyone — private and offline on the user’s own machine, with a guide in Hindi and English so anyone can set it up.',
+      role: 'Designed, built and published it as a free open-source project under The Artful Developers.',
+      features: ['Runs locally via Ollama — chats stay on your computer and work offline after setup', '8 chat modes, including a Deep Think mode for harder questions', 'Step-by-step setup guide in Hindi and English', 'Free and open source on GitHub — download and run it yourself'],
+      note: 'Fable 5.2 is an unofficial community project and is not affiliated with Anthropic or its Claude models. The AI model itself is downloaded separately through Ollama; it is not bundled in the download.'
+    },
     {
       id: 'veltroncel', name: 'VELTRONCEL', kind: 'Personal project · pre-owned smartphone business site', featured: true,
       status: 'Live · ongoing', statusClass: '', url: 'https://veltroncel.netlify.app',

@@ -194,6 +194,10 @@
     var rim = new T.DirectionalLight(0xe50925, 2.4); rim.position.set(-7, 2.5, -4); scene.add(rim);
     var fill = new T.PointLight(0xff1e37, 1.6, 26); scene.add(fill);
     var under = new T.PointLight(0xffffff, 0.5, 18); under.position.set(0, -5, 4); scene.add(under);
+    if (mobile) { /* robot must read clearly on phones: stronger key + crimson rim */
+      key.intensity = 1.45; rim.intensity = 3.2; under.intensity = 0.85;
+      armor.color.set(0x202027); armorSoft.color.set(0x2c2c34);
+    }
 
     /* ---- interaction + sizing ---- */
     var mx = 0, my = 0, smx = 0, smy = 0;
@@ -208,15 +212,20 @@
       burst = 1; /* tap/click energy pulse through rings + core */
     }, { passive: true });
 
+    var baseY = 0.15, isMobile = false;
     function layout() {
       var w = canvas.clientWidth || window.innerWidth;
       var h = canvas.clientHeight || window.innerHeight;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      var m = w < 760;
-      avatar.position.set(m ? 0 : 3.1, m ? 2.35 : 0.15, 0);
-      avatar.scale.setScalar(m ? 0.5 : (w < 1150 ? 0.82 : 1));
+      var m = window.innerWidth < 760;
+      isMobile = m;
+      /* mobile: canvas is a stage band above the name (see universe.css),
+         so the robot sits centred in it, big and fully visible */
+      baseY = m ? -0.6 : 0.15;
+      avatar.position.set(m ? 0 : 3.1, baseY, 0);
+      avatar.scale.setScalar(m ? 1.02 : (w < 1150 ? 0.82 : 1));
     }
     window.addEventListener('resize', layout);
     layout();
@@ -241,23 +250,33 @@
       smy += (my - smy) * 0.045;
       var scrollP = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
 
-      camera.position.set(smx * 1.1, 0.2 - smy * 0.7, 11 + (1 - ease) * 7 - scrollP * 2.4);
+      var mob = isMobile;
+      camera.position.set(smx * 1.1, 0.2 - smy * 0.7, 11 + (1 - ease) * (mob ? 3.5 : 7) - scrollP * 2.4);
       camera.lookAt(avatar.position.x * 0.55, 0.1, 0);
 
-      avatar.position.y = (window.innerWidth < 760 ? 2.35 : 0.15) + Math.sin(t * 0.9) * 0.13;
+      /* mobile: gentle float + sway so the robot feels alive, still phone-light */
+      avatar.position.y = baseY + Math.sin(t * (mob ? 1.05 : 0.9)) * (mob ? 0.2 : 0.13);
       burst *= 0.965;
-      avatar.rotation.y = smx * 0.55 + Math.sin(t * 0.35) * 0.08 + scrollP * 1.1 + burst * 0.35;
+      avatar.rotation.y = smx * 0.55 + Math.sin(t * (mob ? 0.5 : 0.35)) * (mob ? 0.16 : 0.08) + scrollP * (mob ? 0.55 : 1.1) + burst * 0.35;
       avatar.rotation.x = smy * 0.18;
-      head.rotation.y += ((smx * 1.15) - head.rotation.y) * 0.06;
-      head.rotation.x += ((smy * 0.55) - head.rotation.x) * 0.06;
-      arms[0].rotation.x = Math.sin(t * 0.9) * 0.07;
-      arms[1].rotation.x = Math.sin(t * 0.9 + Math.PI) * 0.07;
+      avatar.rotation.z = mob ? Math.sin(t * 0.7) * 0.045 : 0;
+      head.rotation.y += ((smx * 1.15 + (mob ? Math.sin(t * 0.55) * 0.3 : 0)) - head.rotation.y) * 0.06;
+      head.rotation.x += ((smy * 0.55 + (mob ? Math.sin(t * 0.8) * 0.06 : 0)) - head.rotation.x) * 0.06;
+      arms[0].rotation.x = Math.sin(t * 0.9) * (mob ? 0.12 : 0.07);
+      arms[1].rotation.x = Math.sin(t * 0.9 + Math.PI) * (mob ? 0.12 : 0.07);
+      if (mob) {
+        arms[0].rotation.z = -0.14 + Math.sin(t * 1.05) * 0.07;
+        arms[1].rotation.z = 0.14 - Math.sin(t * 1.05) * 0.07;
+      }
       core.rotation.y = t * 1.6; core.rotation.x = t * 0.7;
       var pulse = 1 + Math.sin(t * 2.6) * 0.14 + burst * 0.55;
       core.scale.setScalar(pulse);
       coreRing.rotation.z = t * 0.9;
       neckRing.rotation.z = -t * 0.7;
-      eyeL.scale.y = eyeR.scale.y = (Math.sin(t * 0.7) > 0.985) ? 0.15 : 1; /* occasional blink */
+      var blink = Math.sin(t * 0.7) > 0.985; /* occasional blink */
+      var eyePulse = mob ? 1 + Math.sin(t * 2.2) * 0.2 : 1; /* glowing eyes breathe on mobile */
+      eyeL.scale.set(eyePulse, blink ? 0.15 : eyePulse, eyePulse);
+      eyeR.scale.set(eyePulse, blink ? 0.15 : eyePulse, eyePulse);
       ringGroups.forEach(function (g, gi) {
         g.rotation.z = t * (g.userData.speed + (gi === 0 ? burst * 1.6 : burst * 0.4)) + g.userData.phase;
         var breathe = 1 + Math.sin(t * 0.7 + gi * 1.3) * 0.012 + burst * 0.03;
@@ -272,7 +291,7 @@
       embers.rotation.y = -t * 0.03;
       embers.position.y = Math.sin(t * 0.4) * 0.3;
       fill.position.set(smx * 12, -smy * 8 + 1, 5);
-      fill.intensity = 1.6 + burst * 2.2 + scrollP * 0.8;
+      fill.intensity = (mob ? 2.1 : 1.6) + burst * 2.2 + scrollP * 0.8;
       render(t);
     });
   } catch (err) {

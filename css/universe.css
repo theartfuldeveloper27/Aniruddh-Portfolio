@@ -150,3 +150,19 @@ padding:1.6rem 1.8rem;box-shadow:0 0 44px #3D001080,inset 0 0 34px #100609}
  .btn-red{box-shadow:0 14px 44px #DC143C55}
  .btn-red:hover{box-shadow:0 20px 60px #DC143C88}
 }
+
+/* ===== Ani fix 2026-12-27b: mobile robot visible above the name =====
+   Robot gets its own stage band at the top of the hero on phones:
+   canvas is solid (no screen blend / low opacity), name stays clean below. */
+@media(max-width:760px){
+ .hero{padding-top:18.4rem}
+ #gl{inset:0 auto auto 0;width:100%;height:330px;opacity:1;mix-blend-mode:normal;z-index:1;
+  filter:drop-shadow(0 10px 34px #DC143C40)}
+ #particles{z-index:2}
+ .hero-fallback{top:80px;right:50%;translate:50% 0;width:200px;opacity:1;z-index:2}
+}
+@media(max-width:360px){
+ .hero{padding-top:17.4rem}
+ #gl{height:310px}
+ .hero-fallback{top:74px;width:182px}
+}

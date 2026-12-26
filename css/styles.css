@@ -735,3 +735,41 @@ h2,.studio-title{position:relative}
 .sl-ring-2::before{content:"";position:absolute;top:8%;left:6%;width:6px;height:6px;border-radius:50%;
   background:var(--silver);box-shadow:0 0 9px #ffffff99}
 @media(min-width:761px){.hero{padding-top:6.2rem;padding-bottom:4.5rem}.term-line{margin-top:1.15rem}.hero-ctas{margin-top:1.7rem}.hero-meta{margin-top:1.9rem}}
+
+/* ---------- text animations: restored + clearly visible (Ani feedback) ---------- */
+/* hero name: every letter waves + glows, BOTH lines (outline line was animation:none) */
+h1 .line{padding-top:.09em;margin-top:-.09em}
+h1 .line span,h1 .outline span{animation:letterWave 3.1s ease-in-out infinite;
+  animation-delay:calc(2.05s + var(--i,0)*.09s)}
+@keyframes letterWave{
+  0%,100%{transform:translateY(0) rotate(0deg);text-shadow:0 0 0 transparent}
+  30%{transform:translateY(-7px) rotate(-1.6deg);text-shadow:0 0 30px #e50925b3,0 6px 22px #e5092566}
+  55%{transform:translateY(2px) rotate(.8deg);text-shadow:0 0 14px #e5092573}}
+/* role rotator: living glow between swaps */
+#roleRotator{animation:roleGlow 2.6s ease-in-out infinite}
+@keyframes roleGlow{0%,100%{text-shadow:0 0 6px #e509254d}50%{text-shadow:0 0 22px #e50925cc}}
+#roleRotator.swap{opacity:0;transform:translateY(14px) skewX(-8deg) scale(.96)}
+/* tagline shimmer: faster + brighter sweep */
+.hero-tag strong{animation-duration:3.1s;background-image:linear-gradient(100deg,#fff 22%,#ff8091 46%,#e50925 54%,#fff 78%)}
+/* eyebrow + kickers: shimmering text */
+.eyebrow{animation:eyebrowBreath 3.4s ease-in-out infinite}
+@keyframes eyebrowBreath{50%{letter-spacing:.2em;color:var(--white)}}
+.kicker{background:linear-gradient(100deg,var(--crimson-bright) 30%,#fff 50%,var(--crimson-bright) 70%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shineText 3.6s linear infinite;width:fit-content;max-width:100%}
+/* section headings: red sweep faster, underline keeps flowing */
+h2 .red{animation-duration:3.4s}
+.js-anim h2.in::after{animation:underlineFlow 2.6s ease-in-out infinite alternate}
+@keyframes underlineFlow{from{filter:brightness(.75)}to{filter:brightness(1.5);box-shadow:0 0 16px #e50925aa}}
+.studio-title{background:linear-gradient(100deg,#fff 28%,#ff8091 50%,#fff 72%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shineText 4.2s linear infinite}
+/* marquee: a bit faster + glowing words */
+.marquee-track{animation-duration:19s;text-shadow:0 0 16px #e509254d}
+/* hero focus chips float higher */
+@keyframes metaFloat{50%{transform:translateY(-7px) rotate(-.6deg);color:var(--white);text-shadow:0 0 14px #e5092580}}
+@media(prefers-reduced-motion:reduce){
+  h1 .line span,h1 .outline span,#roleRotator,.eyebrow,.kicker,.studio-title,
+  .js-anim h2.in::after{animation:none!important}
+  .kicker,.studio-title{color:var(--crimson-bright);background:none;-webkit-text-fill-color:currentColor}
+  .studio-title{color:var(--white)}
+}

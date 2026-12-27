@@ -107,7 +107,7 @@
     },
     {
       id: 'fable', name: 'Fable 5.2 — Free Community Edition', kind: 'Open-source project · free local AI chat', featured: true,
-      status: 'Free on GitHub', statusClass: '', url: 'https://github.com/theartfuldeveloper27/claude5-2free',
+      status: 'Free on GitHub', statusClass: '', url: 'https://github.com/theartfuldeveloper27/fable-5-2-free',
       urlLabel: 'GitHub / Download free ↗',
       tags: ['Open Source', 'Local AI', 'Ollama', 'Offline'],
       summary: 'A free, open-source AI chat that runs locally on your own computer via Ollama — no account and no cloud needed once set up. It comes with a Hindi + English guide, 8 chat modes and a Deep Think mode. An unofficial community project, not affiliated with Anthropic.',

@@ -11,7 +11,7 @@ NOX DEVELOPERS — https://noxdevelopers.vercel.app
 FinSab — https://finsab.netlify.app
 VELTRONCEL — https://veltroncel.netlify.app
 ATSBV — https://atsbv.vercel.app
-Fable 5.2 — Free Community Edition — https://github.com/theartfuldeveloper27/claude5-2free
+Fable 5.2 — Free Community Edition — https://github.com/theartfuldeveloper27/fable-5-2-free
 
 /* SITE */
 Canonical: https://aniruddhcoder.vercel.app/

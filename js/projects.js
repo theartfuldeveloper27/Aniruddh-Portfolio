@@ -86,13 +86,13 @@
       note: 'Feature descriptions above are taken from the FinSab project website and resume. The Android app itself was not installed or independently tested for this portfolio, so these are presented as described features, not verified production functionality.'
     },
     {
-      id: 'veltroncel', name: 'VELTRONCEL', kind: 'Personal project · pre-owned smartphone business site', featured: true,
-      status: 'Live · ongoing', statusClass: '', url: 'https://veltroncel.netlify.app',
-      tags: ['Web Platform', 'Responsive UI', 'Netlify'],
-      summary: 'An ongoing personal project: a website for a pre-owned smartphone business, built with a modular, responsive frontend and hosted on Netlify.',
-      purpose: 'Present a pre-owned smartphone business online with a clean, premium-looking storefront page.',
+      id: 'veltroncel', name: 'VELTRONCEL', kind: 'Personal project · refurbished gadgets store', featured: true,
+      status: 'Live · ongoing', statusClass: '', url: 'https://veltroncel.vercel.app',
+      tags: ['Web Platform', 'Responsive UI', 'Vercel'],
+      summary: 'A refurbished Apple and Samsung gadgets store, built with a modular, responsive frontend and hosted on Vercel.',
+      purpose: 'Present a refurbished Apple and Samsung gadgets store online with a clean, premium-looking storefront.',
       role: 'Designing and developing the site myself as an ongoing personal project.',
-      features: ['Responsive multi-section business website', 'Modular frontend structure', 'Hosted and deployed on Netlify'],
+      features: ['Responsive multi-section business website', 'Modular frontend structure', 'Hosted and deployed on Vercel'],
       note: 'Business details shown on the live site (such as phone sourcing or delivery) are the site’s own content and were not independently verified for this portfolio.'
     },
     {

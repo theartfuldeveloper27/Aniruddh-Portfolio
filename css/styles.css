@@ -11,7 +11,7 @@
 :root{
   --black:#050505; --graphite:#101012; --graphite-2:#17171a; --line:#ffffff1c;
   --crimson:#e50925; --crimson-bright:#ff1e37; --crimson-deep:#750014;
-  --silver:#d7d7dc; --silver-dim:#a9a9b2; --white:#f6f6f7;
+  --silver:#d7d7dc; --silver-dim:#c4c4ce; --white:#f6f6f7;
   --font-display:"Syne",system-ui,sans-serif;
   --font-body:"Manrope",system-ui,sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,monospace;

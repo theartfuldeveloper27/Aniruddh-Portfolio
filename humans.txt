@@ -7,7 +7,7 @@ Instagram: https://www.instagram.com/a27.ys4/
 
 /* PROJECTS BY ANIRUDDH SAXENA */
 The Artful Developers — https://aniruddhcoder.vercel.app/#studio
-NOX DEVELOPERS — https://noxdevelopers.vercel.app
+NOX DEVELOPERS — https://www.noxdevelopers.tech
 FinSab — https://finsab.netlify.app
 VELTRONCEL — https://veltroncel.vercel.app
 ATSBV — https://atsbv.vercel.app

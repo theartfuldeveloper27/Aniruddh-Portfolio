@@ -67,7 +67,7 @@
   window.PROJECTS = [
     {
       id: 'nox', name: 'NOX DEVELOPERS', kind: 'Personal project · developer services site',
-      status: 'Live', statusClass: '', url: 'https://noxdevelopers.vercel.app',
+      status: 'Live', statusClass: '', url: 'https://www.noxdevelopers.tech',
       tags: ['HTML5', 'CSS3', 'Git'],
       summary: 'A personal developer-platform website presenting web development services, built with responsive HTML5/CSS3 frontend pages.',
       purpose: 'Present development services and project enquiry options in one place.',

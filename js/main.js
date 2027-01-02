@@ -98,7 +98,7 @@
       : '<span class="unavailable">' + (p.statusClass === 'off' ? 'Live link unavailable' : 'No public link') + '</span>';
     card.innerHTML =
       '<button class="art" type="button" aria-label="Open ' + esc(p.name) + ' case study">' +
-        window.PROJECT_ART[p.id] +
+        '<img class="clip-preview" src="' + ((window.PROJECT_PREVIEWS||{})[p.id]||'') + '" alt="' + esc(p.name) + ' website preview" loading="lazy" onerror="this.remove()">' + window.PROJECT_ART[p.id] +
         '<span class="art-num">0' + (i + 1) + '</span><span class="art-tag">Illustrative artwork</span></button>' +
       '<div class="project-body">' +
         '<div class="project-top"><span>' + esc(p.kind) + '</span>' +
